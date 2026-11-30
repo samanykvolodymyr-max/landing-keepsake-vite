@@ -17,10 +17,10 @@ for (const file of files) {
   for (const width of widths) {
     const pipeline = sharp(inputPath).resize({ width, withoutEnlargement: true })
 
-    await pipeline.clone().avif({ quality: 55 }).toFile(path.join(outputDir, ${name}-.avif))
-    await pipeline.clone().webp({ quality: 80 }).toFile(path.join(outputDir, ${name}-.webp))
-    await pipeline.clone().jpeg({ quality: 82, mozjpeg: true }).toFile(path.join(outputDir, ${name}-.jpg))
+    await pipeline.clone().avif({ quality: 55 }).toFile(path.join(outputDir, `${name}-${width}.avif`))
+    await pipeline.clone().webp({ quality: 80 }).toFile(path.join(outputDir, `${name}-${width}.webp`))
+    await pipeline.clone().jpeg({ quality: 82, mozjpeg: true }).toFile(path.join(outputDir, `${name}-${width}.jpg`))
   }
 }
 
-console.log(Optimized  images into AVIF, WebP, and JPEG (400w & 800w).)
+console.log(`Optimized ${files.length} images into AVIF, WebP, and JPEG (400w & 800w).`)
