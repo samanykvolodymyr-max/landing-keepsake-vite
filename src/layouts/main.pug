@@ -1,21 +1,26 @@
+include ../mixins/picture
+include ../mixins/section-header
+include ../mixins/cards
+
 doctype html
-html(lang="en")
-    head
-        block meta
-            meta(charset="utf-8")
-            meta(name="viewport" content="width=device-width, initial-scale=1")
-        block title
-            title Vite Pug Template
-        block fonts
-        block main-scripts
-        block styles
-            link(rel="stylesheet" href="/src/styles/main.scss")
-    body
-        block data
-        block header
-            header.page-header header
-        block content
-            main.page-main content
-        block footer
-            footer.page-footer footer
-        block add-scripts
+html#top(lang="en")
+  include ../includes/head
+  body
+    block data
+    block header
+      include ../components/header
+    block content
+    block footer
+      include ../components/footer
+    a.back-to-top(href="#top", aria-label="Back to top")
+      svg(
+        width="18",
+        height="18",
+        viewBox="0 0 24 24",
+        fill="none",
+        stroke="currentColor",
+        stroke-width="2.5",
+        aria-hidden="true"
+      )
+        line(x1="12", y1="19", x2="12", y2="5")
+        polyline(points="5 12 12 5 19 12")

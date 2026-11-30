@@ -1,0 +1,46 @@
+mixin work-card(item)
+  - const classes = ["work-card", item.visibility === "tablet" ? "work-tablet" : "", item.visibility === "desktop" ? "work-desktop" : ""].filter(Boolean).join(" ")
+  article(class=classes, data-category=item.category, tabindex="0")
+    +picture(item.image, item.alt, 360, 284, "", item.eager)
+    .work-overlay
+      span.work-plus(aria-hidden="true")
+        svg(
+          width="16",
+          height="16",
+          viewBox="0 0 24 24",
+          fill="none",
+          stroke="currentColor",
+          stroke-width="2.5"
+        )
+          line(x1="12", y1="5", x2="12", y2="19")
+          line(x1="5", y1="12", x2="19", y2="12")
+      h3.work-title= item.title
+      span.work-divider(aria-hidden="true")
+      p.work-cat= item.label
+
+mixin service-card(item)
+  article.service-item
+    .service-icon-circle(aria-hidden="true")
+      != item.icon
+    h3.service-title= item.title
+    p.service-desc= item.desc
+
+mixin journal-card(item)
+  article.journal-card
+    +picture(item.image, item.alt, 150, 150, "journal-thumb", false)
+    .journal-content
+      time.journal-meta(datetime=item.datetime)= `${item.date} / ${item.category}`
+      h3.journal-title= item.title
+      p.journal-excerpt= item.excerpt
+      a.journal-link(href="#journal")
+        span Read more
+        svg(
+          width="10",
+          height="10",
+          viewBox="0 0 24 24",
+          fill="none",
+          stroke="currentColor",
+          stroke-width="2.5",
+          aria-hidden="true"
+        )
+          polyline(points="9 18 15 12 9 6")
