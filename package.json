@@ -40,7 +40,7 @@
       "prettier --write"
     ],
     "src/**/*.{pug,js}": [
-      "prettier --write"
+      "prettier --write --log-level error"
     ]
   }
 }

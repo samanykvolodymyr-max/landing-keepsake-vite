@@ -1,0 +1,31 @@
+-
+  const clients = [
+    { name: "NORDLY", mod: "client-nordly" },
+    { name: "Halcyon", mod: "client-halcyon" },
+    { name: "ARCO", mod: "client-arco" },
+    { name: "pinewood", mod: "client-pinewood" },
+    { name: "VELA", mod: "client-vela" },
+    { name: "ostra", mod: "client-ostra" }
+  ]
+
+section.section.clients-section
+  .container
+    +section-header("Clients & kind words", "Some of the teams that trusted us with their brands.")
+    ul.clients-grid
+      each c in clients
+        li.client-logo(class=c.mod)= c.name
+
+    .testimonial-card
+      .quote-mark(aria-hidden="true") “
+      blockquote.testimonial-quote
+        | Keepsake turned a vague brief into a brand we are proud of. The team was fast, honest about trade-offs and obsessed with the details.
+      .testimonial-footer
+        .testimonial-author-info
+          span.author-avatar(aria-hidden="true") OM
+          div
+            p.author-name Olena Marchenko
+            p.author-role Marketing Lead, Nordly
+        .slider-dots(role="img", aria-label="Testimonial slide 1 of 3")
+          span.slider-dot.is-active
+          span.slider-dot
+          span.slider-dot

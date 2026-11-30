@@ -1,0 +1,80 @@
+-
+  const studioLinks = [
+    { label: "About us", href: "#services" },
+    { label: "Our works", href: "#works" },
+    { label: "Journal", href: "#journal" },
+    { label: "Careers", href: "#about" },
+    { label: "Contact", href: "#contact" }
+  ]
+  const serviceLinks = [
+    { label: "Web design", href: "#services" },
+    { label: "Motion video", href: "#services" },
+    { label: "Print design", href: "#services" },
+    { label: "Illustration", href: "#services" },
+    { label: "Brand strategy", href: "#services" }
+  ]
+  const footerSocials = [
+    { label: "RSS Feed", short: "rss", mod: "social-rss" },
+    { label: "Facebook", short: "f", mod: "social-fb" },
+    { label: "Twitter", short: "tw", mod: "social-tw" },
+    { label: "Dribbble", short: "dr", mod: "social-dr" },
+    { label: "Pinterest", short: "p", mod: "social-pi" }
+  ]
+
+footer#contact.site-footer
+  .container
+    .footer-top
+      .footer-nav-columns
+        .footer-col
+          h2.footer-heading Studio
+          ul.footer-links
+            each item in studioLinks
+              li
+                a(href=item.href)= item.label
+        .footer-col
+          h2.footer-heading Services
+          ul.footer-links
+            each item in serviceLinks
+              li
+                a(href=item.href)= item.label
+
+      #newsletter-success.footer-newsletter
+        h2.footer-heading Newsletter
+        form.subscribe-form(action="#newsletter-success", method="get")
+          p.footer-text Fresh case studies and design notes, once a month.
+          label.visually-hidden(for="subscribe-email") Your email address
+          .subscribe-row
+            input#subscribe-email.subscribe-input(
+              type="email",
+              name="email",
+              placeholder="Your email address",
+              required,
+              aria-describedby="newsletter-error"
+            )
+            button.btn.btn-primary.subscribe-btn(type="submit") Subscribe
+          p#newsletter-error.form-error(aria-live="polite") Please enter a valid email address.
+          label.consent-label
+            input.consent-checkbox(type="checkbox", name="privacy", required)
+            span I agree to the privacy policy
+
+        .subscribe-success(role="status", aria-live="polite")
+          .success-box
+            span.success-icon(aria-hidden="true")
+              svg(
+                width="14",
+                height="14",
+                viewBox="0 0 24 24",
+                fill="none",
+                stroke="currentColor",
+                stroke-width="3"
+              )
+                polyline(points="20 6 9 17 4 12")
+            span You’re in! Check your inbox to confirm.
+          p.success-note One email a month. No spam, unsubscribe anytime.
+
+    .footer-bottom
+      p.copyright &copy; 2026 Keepsake. All rights reserved.
+      ul.social-list
+        each soc in footerSocials
+          li
+            a.social-link(href="#contact", class=soc.mod, aria-label=soc.label)= soc.short

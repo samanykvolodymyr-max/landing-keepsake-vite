@@ -1,0 +1,15 @@
+-
+  const stats = [
+    { number: "120+", label: "Projects done" },
+    { number: "8", label: "Years in craft" },
+    { number: "64", label: "Happy clients" },
+    { number: "15", label: "Design awards" }
+  ]
+
+section#about.section.stats-section(aria-label="Agency statistics")
+  .container
+    ul.stats-grid
+      each item in stats
+        li.stat-item
+          span.stat-number= item.number
+          span.stat-label= item.label

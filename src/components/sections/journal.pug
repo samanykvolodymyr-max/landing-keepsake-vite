@@ -1,0 +1,49 @@
+-
+  const posts = [
+    {
+      image: "journal-1",
+      alt: "Identity case study preview",
+      datetime: "2026-10-13",
+      date: "OCT 13, 2026",
+      category: "IDENTITY",
+      title: "Sollicitudin Tortor Inceptos",
+      excerpt: "Maecenas faucibus mollis interdum. Cum sociis natoque penatibus et magnis dis parturient montes."
+    },
+    {
+      image: "journal-2",
+      alt: "Branding notes preview",
+      datetime: "2026-10-23",
+      date: "OCT 23, 2026",
+      category: "BRANDING",
+      title: "Amet Inceptos Fringilla Fusce",
+      excerpt: "Maecenas faucibus mollis interdum. Cum sociis natoque penatibus et magnis dis parturient montes."
+    },
+    {
+      image: "journal-3",
+      alt: "Design process preview",
+      datetime: "2026-09-19",
+      date: "SEP 19, 2026",
+      category: "IDENTITY",
+      title: "Cursus Malesuada Justo",
+      excerpt: "Maecenas faucibus mollis interdum. Cum sociis natoque penatibus et magnis dis parturient montes."
+    },
+    {
+      image: "journal-4",
+      alt: "Typography inspiration preview",
+      datetime: "2026-09-27",
+      date: "SEP 27, 2026",
+      category: "BRANDING",
+      title: "Ornare Cursus Bibendum Purus",
+      excerpt: "Maecenas faucibus mollis interdum. Cum sociis natoque penatibus et magnis dis parturient montes."
+    }
+  ]
+
+section#journal.section.journal-section
+  .container
+    +section-header(
+      "From the journal",
+      "Notes on process, case studies and things that inspire us.",
+    )
+    .journal-grid
+      each post in posts
+        +journal-card(post)

@@ -1,0 +1,33 @@
+-
+  const services = [
+    {
+      title: "Web Design",
+      desc: "Responsive sites and product interfaces that look sharp on every screen.",
+      icon: '<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="4" y="6" width="28" height="22" fill="#63707E"/><rect x="7" y="9" width="22" height="16" fill="#C7D2DC"/><rect x="10" y="12" width="9" height="6" fill="#7AC96E"/></svg>'
+    },
+    {
+      title: "Motion Video",
+      desc: "Explainers, logo animations and social clips that bring brands to life.",
+      icon: '<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="5" y="7" width="26" height="22" rx="4" fill="#63707E"/><rect x="10" y="12" width="16" height="12" rx="2" fill="#9BBAD3"/></svg>'
+    },
+    {
+      title: "Print Design",
+      desc: "Posters, packaging and stationery prepared to be printed right.",
+      icon: '<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="11" y="6" width="14" height="10" fill="#F2C94C"/><rect x="5" y="15" width="26" height="13" rx="2" fill="#63707E"/></svg>'
+    },
+    {
+      title: "Illustration",
+      desc: "Custom illustrations and icon sets in a style that is yours alone.",
+      icon: '<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><path d="M18 30.5L15.9 28.6C8.5 21.9 3.6 17.5 3.6 12.1C3.6 7.7 7.1 4.2 11.5 4.2C14 4.2 16.4 5.4 18 7.2C19.6 5.4 22 4.2 24.5 4.2C28.9 4.2 32.4 7.7 32.4 12.1C32.4 17.5 27.5 21.9 20.1 28.6L18 30.5Z" fill="#F95858"/></svg>'
+    }
+  ]
+
+section#services.section.services-section
+  .container
+    +section-header(
+      "What do we do",
+      "We are a small team of designers and makers who help brands look their best online and offline.",
+    )
+    .services-grid
+      each item in services
+        +service-card(item)

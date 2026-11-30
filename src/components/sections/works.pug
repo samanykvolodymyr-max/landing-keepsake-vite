@@ -1,0 +1,41 @@
+-
+  const filters = [
+    { id: "filter-all", label: "All", checked: true },
+    { id: "filter-branding", label: "Branding" },
+    { id: "filter-identity", label: "Identity" },
+    { id: "filter-print", label: "Print" },
+    { id: "filter-web", label: "Web" },
+    { id: "filter-motion", label: "Motion" }
+  ]
+  const works = [
+    { image: "work-1", alt: "Clothes Tag Branding Mockup", title: "Clothes Tag", category: "branding", label: "Branding", eager: true },
+    { image: "work-2", alt: "PiecePaper Brand Identity", title: "PiecePaper", category: "identity", label: "Identity", eager: true },
+    { image: "work-3", alt: "Vinyl Sleeve Motion Concept", title: "Minimal Disc", category: "motion", label: "Motion", eager: true },
+    { image: "work-4", alt: "Vol. 16 Editorial Print", title: "Vol. 16", category: "print", label: "Print" },
+    { image: "work-5", alt: "Profile UI Web Interface", title: "Profile UI", category: "web", label: "Web" },
+    { image: "work-6", alt: "Stationery Print System", title: "Brand Cards", category: "print", label: "Print", visibility: "tablet" },
+    { image: "work-7", alt: "WallSt. Corporate Identity", title: "WallSt.", category: "identity", label: "Identity", visibility: "tablet" },
+    { image: "work-8", alt: "John Doe Design Studio Card", title: "John Doe Studio", category: "web", label: "Web", visibility: "tablet" },
+    { image: "work-9", alt: "Seal Fabric Branding Stamp", title: "Seal Fabric", category: "branding", label: "Branding", visibility: "desktop" }
+  ]
+
+section#works.section.works-section
+  .container
+    .portfolio-wrapper
+      each f in filters
+        input.visually-hidden(type="radio", name="work-filter", id=f.id, checked=f.checked)
+
+      .works-header
+        +section-header("Our awesome works")
+        .filter-bar(role="group", aria-label="Filter works by category")
+          each f in filters
+            label.filter-chip(for=f.id, tabindex="0")= f.label
+
+      input#load-more-toggle.visually-hidden(type="checkbox")
+
+      .portfolio-grid
+        each item in works
+          +work-card(item)
+
+      .works-footer
+        label.btn.btn-secondary(for="load-more-toggle", tabindex="0") Load more works
