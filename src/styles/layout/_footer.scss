@@ -1,0 +1,258 @@
+.site-footer {
+  background-color: var(--color-footer);
+  color: var(--color-muted);
+  padding-top: var(--section-gap);
+  padding-bottom: 36px;
+}
+
+.footer-top {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgb(255 255 255 / 8%);
+
+  @media (width >= 768px) {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+}
+
+.footer-newsletter {
+  order: -1;
+
+  @media (width >= 768px) {
+    order: 0;
+    flex: 0 1 380px;
+  }
+}
+
+.footer-nav-columns {
+  display: flex;
+  gap: 32px;
+
+  @media (width >= 768px) {
+    flex: 1 1 auto;
+    gap: 64px;
+  }
+
+  @media (width >= 1280px) {
+    gap: 110px;
+  }
+}
+
+.footer-col {
+  flex: 1 1 50%;
+
+  @media (width >= 768px) {
+    flex: 0 1 auto;
+  }
+}
+
+.footer-heading {
+  margin-bottom: 16px;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--color-white);
+}
+
+.footer-text {
+  margin-bottom: 14px;
+  font-size: 13px;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+
+  a:hover {
+    color: var(--color-white);
+  }
+}
+
+.subscribe-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  @media (width >= 768px) {
+    flex-direction: row;
+    gap: 0;
+  }
+}
+
+.subscribe-input {
+  flex: 1;
+  min-height: 44px;
+  padding: 10px 14px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-white);
+  background-color: rgb(255 255 255 / 6%);
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 0;
+  transition: border-color var(--transition);
+
+  &::placeholder {
+    color: var(--color-muted);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-teal);
+  }
+
+  &:not(:placeholder-shown):invalid {
+    border-color: var(--color-accent);
+  }
+
+  &:not(:placeholder-shown):valid {
+    border-color: var(--color-teal);
+  }
+}
+
+.form-error {
+  display: none;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--color-accent);
+}
+
+.subscribe-form:has(.subscribe-input:not(:placeholder-shown):invalid) .form-error {
+  display: block;
+}
+
+.consent-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+.consent-checkbox {
+  width: 14px;
+  height: 14px;
+  accent-color: var(--color-accent);
+  border-radius: 0;
+}
+
+.subscribe-success {
+  display: none;
+}
+
+#newsletter-success:target .subscribe-form {
+  display: none;
+}
+
+#newsletter-success:target .subscribe-success {
+  display: block;
+}
+
+.success-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 16px;
+  background-color: rgb(44 213 196 / 8%);
+  border: 1px solid var(--color-teal);
+  color: var(--color-white);
+  font-size: 13px;
+}
+
+.success-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--color-teal);
+  color: var(--color-footer);
+  flex-shrink: 0;
+}
+
+.success-note {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding-top: 28px;
+  font-size: 12px;
+  text-align: center;
+
+  .social-list {
+    order: -1;
+  }
+
+  @media (width >= 768px) {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+
+    .social-list {
+      order: 0;
+    }
+  }
+}
+
+.social-list {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 12px;
+  transition:
+    opacity var(--transition),
+    transform 0.15s ease;
+
+  &:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+  }
+}
+
+.social-rss {
+  background-color: #f5a623;
+}
+
+.social-fb {
+  background-color: #4a69bd;
+}
+
+.social-tw {
+  background-color: #1da1f2;
+}
+
+.social-dr {
+  background-color: #ea4c89;
+}
+
+.social-pi {
+  background-color: #e60023;
+}
